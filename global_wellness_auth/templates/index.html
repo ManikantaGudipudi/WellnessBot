@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Global Wellness Assistant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div id="hero-section" class="hero-section text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary mb-3">Global Wellness Assistant</h1>
+            <p class="lead text-muted mb-4">Your personal health and wellness companion</p>
+            <div class="row g-3 justify-content-center">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-person-plus" style="font-size: 3rem; color: #0d6efd;"></i>
+                            </div>
+                            <h5 class="card-title">Get Started</h5>
+                            <p class="card-text text-muted">Create your account to begin your wellness journey</p>
+                            <a href="{{ url_for('auth.register_page') }}" class="btn btn-primary">Register Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-box-arrow-in-right" style="font-size: 3rem; color: #0d6efd;"></i>
+                            </div>
+                            <h5 class="card-title">Welcome Back</h5>
+                            <p class="card-text text-muted">Sign in to access your personalized wellness profile</p>
+                            <a href="{{ url_for('auth.login_page') }}" class="btn btn-outline-primary">Login</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" id="profile-card" style="display: none;">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-heart-pulse" style="font-size: 3rem; color: #0d6efd;"></i>
+                            </div>
+                            <h5 class="card-title">Your Profile</h5>
+                            <p class="card-text text-muted">Manage your wellness preferences and settings</p>
+                            <a href="{{ url_for('profile.profile_page') }}" class="btn btn-outline-primary">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="welcome-section" class="hero-section text-center mb-5" style="display: none;">
+            <h1 class="display-4 fw-bold text-primary mb-3">Welcome Back!</h1>
+            <p class="lead text-muted mb-4">Your personal health and wellness companion</p>
+            <div class="row g-3 justify-content-center">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-heart-pulse" style="font-size: 3rem; color: #0d6efd;"></i>
+                            </div>
+                            <h5 class="card-title">Your Profile</h5>
+                            <p class="card-text text-muted">Manage your wellness preferences and settings</p>
+                            <a href="{{ url_for('profile.profile_page') }}" class="btn btn-primary">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section mt-5">
+            <h2 class="text-center mb-4">Features</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="feature-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Secure Authentication</h5>
+                            <p class="text-muted">Your data is protected with industry-standard security practices including JWT tokens and password hashing.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="feature-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="bi bi-translate"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Multi-Language Support</h5>
+                            <p class="text-muted">Choose your preferred language - English or Hindi - for a personalized experience.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="feature-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="bi bi-person-badge"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Personalized Profiles</h5>
+                            <p class="text-muted">Customize your profile with age group and language preferences for tailored wellness recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="feature-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Easy Access</h5>
+                            <p class="text-muted">Access your wellness assistant from any device with our responsive web interface.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Update navbar visibility based on login status
+    updateNavbar();
+    
+    // Update home page content based on login status
+    function updateHomePage() {
+        const token = getToken();
+        const isLoggedIn = !!token;
+        
+        const heroSection = document.getElementById('hero-section');
+        const welcomeSection = document.getElementById('welcome-section');
+        
+        if (isLoggedIn) {
+            // Hide register/login options, show welcome message
+            if (heroSection) heroSection.style.display = 'none';
+            if (welcomeSection) welcomeSection.style.display = 'block';
+        } else {
+            // Show register/login options
+            if (heroSection) heroSection.style.display = 'block';
+            if (welcomeSection) welcomeSection.style.display = 'none';
+        }
+    }
+    
+    // Update home page on load
+    updateHomePage();
+    
+    // Hide/show profile card based on login status
+    function updateProfileCard() {
+        const token = getToken();
+        const isLoggedIn = !!token;
+        const profileCard = document.getElementById('profile-card');
+        if (profileCard) {
+            profileCard.style.display = isLoggedIn ? 'block' : 'none';
+        }
+    }
+    updateProfileCard();
+</script>
+{% endblock %}
+

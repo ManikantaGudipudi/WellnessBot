@@ -1,0 +1,468 @@
+{
+  "headache": {
+    "category": "symptom",
+    "common_causes": [
+      "tension or stress",
+      "mild dehydration",
+      "eye strain",
+      "lack of sleep",
+      "caffeine withdrawal"
+    ],
+    "self_care": [
+      "Rest in a quiet, dark room",
+      "Drink water to stay hydrated",
+      "Avoid screen time for a while",
+      "Practice gentle neck and shoulder stretches",
+      "Apply a cold or warm compress to your forehead",
+      "Consider over-the-counter pain relief if appropriate"
+    ],
+    "red_flags": [
+      "sudden, severe headache",
+      "headache after head injury",
+      "confusion, trouble speaking, or vision changes",
+      "neck stiffness with fever",
+      "headache that wakes you from sleep",
+      "persistent headache that doesn't improve"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "शांत और अंधेरे कमरे में आराम करें",
+        "हाइड्रेटेड रहने के लिए पर्याप्त पानी पिएँ",
+        "कुछ समय के लिए स्क्रीन से दूर रहें",
+        "धीरे-धीरे गर्दन और कंधे की स्ट्रेचिंग करें",
+        "माथे पर ठंडा या गर्म कंप्रेस लगाएँ",
+        "यदि उचित हो तो ओवर-द-काउंटर दर्द निवारक पर विचार करें"
+      ],
+      "red_flags": [
+        "अचानक, गंभीर सिरदर्द",
+        "सिर की चोट के बाद सिरदर्द",
+        "भ्रम, बोलने में कठिनाई, या दृष्टि में परिवर्तन",
+        "बुखार के साथ गर्दन में अकड़न",
+        "सोते समय जगाने वाला सिरदर्द",
+        "लगातार सिरदर्द जो सुधरता नहीं है"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "fever": {
+    "category": "symptom",
+    "common_causes": [
+      "viral or bacterial infection",
+      "inflammatory conditions",
+      "dehydration",
+      "immunization reaction"
+    ],
+    "self_care": [
+      "Rest and get plenty of sleep",
+      "Drink plenty of fluids (water, tea, broth)",
+      "Dress in light clothing",
+      "Use a cool compress or take a lukewarm bath",
+      "Consider fever-reducing medication if appropriate",
+      "Monitor your temperature regularly"
+    ],
+    "red_flags": [
+      "fever above 103°F (39.4°C)",
+      "fever lasting more than 3 days",
+      "severe headache or neck stiffness",
+      "difficulty breathing",
+      "severe dehydration signs",
+      "fever in infants under 3 months"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "आराम करें और पर्याप्त नींद लें",
+        "बहुत सारे तरल पदार्थ पिएँ (पानी, चाय, शोरबा)",
+        "हल्के कपड़े पहनें",
+        "ठंडा कंप्रेस लगाएँ या गुनगुने पानी से नहाएँ",
+        "यदि उचित हो तो बुखार कम करने वाली दवा पर विचार करें",
+        "अपने तापमान की नियमित रूप से निगरानी करें"
+      ],
+      "red_flags": [
+        "103°F (39.4°C) से अधिक बुखार",
+        "3 दिन से अधिक समय तक बुखार",
+        "गंभीर सिरदर्द या गर्दन में अकड़न",
+        "साँस लेने में कठिनाई",
+        "गंभीर निर्जलीकरण के लक्षण",
+        "3 महीने से कम उम्र के शिशुओं में बुखार"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "cold": {
+    "category": "symptom",
+    "common_causes": [
+      "viral infection (rhinovirus)",
+      "exposure to cold weather",
+      "weakened immune system"
+    ],
+    "self_care": [
+      "Rest and get plenty of sleep",
+      "Stay hydrated with water, tea, or soup",
+      "Use a humidifier to ease congestion",
+      "Gargle with warm salt water for a sore throat",
+      "Use saline nasal drops or spray",
+      "Consider over-the-counter cold remedies if appropriate"
+    ],
+    "red_flags": [
+      "symptoms lasting more than 10 days",
+      "high fever (above 101°F)",
+      "severe headache or facial pain",
+      "difficulty breathing",
+      "chest pain",
+      "severe sore throat with white patches"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "आराम करें और पर्याप्त नींद लें",
+        "पानी, चाय, या सूप के साथ हाइड्रेटेड रहें",
+        "कंजेशन को कम करने के लिए ह्यूमिडिफायर का उपयोग करें",
+        "गले की खराश के लिए गुनगुने नमक के पानी से गरारे करें",
+        "सलाइन नाक की बूँदें या स्प्रे का उपयोग करें",
+        "यदि उचित हो तो ओवर-द-काउंटर कोल्ड उपचार पर विचार करें"
+      ],
+      "red_flags": [
+        "10 दिनों से अधिक समय तक लक्षण",
+        "उच्च बुखार (101°F से अधिक)",
+        "गंभीर सिरदर्द या चेहरे में दर्द",
+        "साँस लेने में कठिनाई",
+        "छाती में दर्द",
+        "सफेद धब्बे के साथ गंभीर गले में खराश"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "sore_throat": {
+    "category": "symptom",
+    "common_causes": [
+      "viral infection",
+      "bacterial infection (strep)",
+      "allergies",
+      "dry air",
+      "irritants like smoke"
+    ],
+    "self_care": [
+      "Gargle with warm salt water several times a day",
+      "Stay hydrated with water, tea, or warm broth",
+      "Use throat lozenges or hard candy if appropriate",
+      "Rest your voice",
+      "Use a humidifier to add moisture to the air",
+      "Avoid irritants like smoke and chemicals"
+    ],
+    "red_flags": [
+      "severe sore throat with difficulty swallowing",
+      "white patches or pus on tonsils",
+      "high fever (above 101°F)",
+      "swollen lymph nodes in the neck",
+      "rash",
+      "symptoms lasting more than a week"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "दिन में कई बार गुनगुने नमक के पानी से गरारे करें",
+        "पानी, चाय, या गर्म शोरबा के साथ हाइड्रेटेड रहें",
+        "यदि उचित हो तो गले की गोलियाँ या हार्ड कैंडी का उपयोग करें",
+        "अपनी आवाज़ को आराम दें",
+        "हवा में नमी जोड़ने के लिए ह्यूमिडिफायर का उपयोग करें",
+        "धुएँ और रसायनों जैसे उत्तेजक पदार्थों से बचें"
+      ],
+      "red_flags": [
+        "निगलने में कठिनाई के साथ गंभीर गले में खराश",
+        "टॉन्सिल पर सफेद धब्बे या मवाद",
+        "उच्च बुखार (101°F से अधिक)",
+        "गर्दन में सूजी हुई लिम्फ नोड्स",
+        "दाने",
+        "एक सप्ताह से अधिक समय तक लक्षण"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "cough": {
+    "category": "symptom",
+    "common_causes": [
+      "viral or bacterial infection",
+      "allergies",
+      "asthma",
+      "postnasal drip",
+      "irritants like smoke or dust"
+    ],
+    "self_care": [
+      "Stay hydrated with water, tea, or warm liquids",
+      "Use a humidifier to add moisture to the air",
+      "Avoid irritants like smoke, dust, and strong odors",
+      "Get plenty of rest",
+      "Use honey and lemon in warm water (for adults)",
+      "Consider over-the-counter cough suppressants if appropriate"
+    ],
+    "red_flags": [
+      "cough lasting more than 3 weeks",
+      "coughing up blood",
+      "difficulty breathing or shortness of breath",
+      "chest pain",
+      "high fever",
+      "wheezing or stridor"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "पानी, चाय, या गर्म तरल पदार्थों के साथ हाइड्रेटेड रहें",
+        "हवा में नमी जोड़ने के लिए ह्यूमिडिफायर का उपयोग करें",
+        "धुएँ, धूल, और तेज़ गंध जैसे उत्तेजक पदार्थों से बचें",
+        "पर्याप्त आराम करें",
+        "गर्म पानी में शहद और नींबू का उपयोग करें (वयस्कों के लिए)",
+        "यदि उचित हो तो ओवर-द-काउंटर खांसी निवारक पर विचार करें"
+      ],
+      "red_flags": [
+        "3 सप्ताह से अधिक समय तक खांसी",
+        "खून की खांसी",
+        "साँस लेने में कठिनाई या सांस की तकलीफ",
+        "छाती में दर्द",
+        "उच्च बुखार",
+        "घरघराहट या स्ट्राइडर"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "stomach_pain": {
+    "category": "symptom",
+    "common_causes": [
+      "indigestion",
+      "gas",
+      "food poisoning",
+      "viral gastroenteritis",
+      "constipation",
+      "stress"
+    ],
+    "self_care": [
+      "Rest and avoid strenuous activity",
+      "Stay hydrated with small sips of water",
+      "Avoid solid foods initially, then try bland foods like rice, bananas, or toast",
+      "Apply a warm compress to your abdomen",
+      "Avoid spicy, fatty, or acidic foods",
+      "Consider over-the-counter antacids if appropriate"
+    ],
+    "red_flags": [
+      "severe or persistent abdominal pain",
+      "pain that spreads to the back or chest",
+      "blood in vomit or stool",
+      "high fever",
+      "inability to keep fluids down",
+      "signs of dehydration",
+      "abdominal pain after injury"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "आराम करें और कठोर गतिविधि से बचें",
+        "छोटी सिप्स में पानी के साथ हाइड्रेटेड रहें",
+        "शुरुआत में ठोस भोजन से बचें, फिर चावल, केले, या टोस्ट जैसे हल्के भोजन आज़माएँ",
+        "अपने पेट पर गर्म कंप्रेस लगाएँ",
+        "मसालेदार, वसायुक्त, या अम्लीय भोजन से बचें",
+        "यदि उचित हो तो ओवर-द-काउंटर एंटासिड पर विचार करें"
+      ],
+      "red_flags": [
+        "गंभीर या लगातार पेट दर्द",
+        "दर्द जो पीठ या छाती तक फैलता है",
+        "उल्टी या मल में खून",
+        "उच्च बुखार",
+        "तरल पदार्थ न रख पाना",
+        "निर्जलीकरण के लक्षण",
+        "चोट के बाद पेट दर्द"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "nausea": {
+    "category": "symptom",
+    "common_causes": [
+      "viral gastroenteritis",
+      "food poisoning",
+      "motion sickness",
+      "pregnancy",
+      "medication side effects",
+      "stress or anxiety"
+    ],
+    "self_care": [
+      "Eat small, bland meals",
+      "Stay hydrated with small sips of water or clear liquids",
+      "Avoid strong smells and triggers",
+      "Get fresh air",
+      "Try ginger tea or ginger candies",
+      "Rest in a comfortable position"
+    ],
+    "red_flags": [
+      "severe or persistent nausea",
+      "vomiting that lasts more than 24 hours",
+      "blood in vomit",
+      "signs of severe dehydration",
+      "severe abdominal pain",
+      "high fever",
+      "confusion or dizziness"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "छोटे, हल्के भोजन खाएँ",
+        "छोटी सिप्स में पानी या साफ तरल पदार्थों के साथ हाइड्रेटेड रहें",
+        "तेज़ गंध और ट्रिगर से बचें",
+        "ताज़ी हवा लें",
+        "अदरक की चाय या अदरक की कैंडी आज़माएँ",
+        "आरामदायक स्थिति में आराम करें"
+      ],
+      "red_flags": [
+        "गंभीर या लगातार मतली",
+        "24 घंटे से अधिक समय तक उल्टी",
+        "उल्टी में खून",
+        "गंभीर निर्जलीकरण के लक्षण",
+        "गंभीर पेट दर्द",
+        "उच्च बुखार",
+        "भ्रम या चक्कर"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "burn": {
+    "category": "first_aid",
+    "common_causes": [
+      "hot liquids or steam",
+      "direct contact with fire",
+      "chemical burns",
+      "sunburn",
+      "electrical burns"
+    ],
+    "self_care": [
+      "Cool the burn with cool (not cold) running water for 10-15 minutes",
+      "Cover the burn with a sterile, non-stick bandage",
+      "Avoid breaking any blisters",
+      "Take over-the-counter pain relief if needed",
+      "Keep the area clean and dry",
+      "Apply a thin layer of petroleum jelly if the burn is minor"
+    ],
+    "red_flags": [
+      "large burns (larger than 3 inches)",
+      "burns on face, hands, feet, or genitals",
+      "deep burns (charred or white appearance)",
+      "chemical or electrical burns",
+      "burns with signs of infection",
+      "difficulty breathing (if burn is on face or neck)"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "10-15 मिनट के लिए ठंडे (ठंडा नहीं) बहते पानी से जलन को ठंडा करें",
+        "जलन को बाँझ, नॉन-स्टिक पट्टी से ढकें",
+        "किसी भी फफोले को तोड़ने से बचें",
+        "यदि आवश्यक हो तो ओवर-द-काउंटर दर्द निवारक लें",
+        "क्षेत्र को साफ और सूखा रखें",
+        "यदि जलन मामूली है तो पेट्रोलियम जेली की पतली परत लगाएँ"
+      ],
+      "red_flags": [
+        "बड़ी जलन (3 इंच से अधिक)",
+        "चेहरे, हाथों, पैरों, या जननांगों पर जलन",
+        "गहरी जलन (जली हुई या सफेद दिखाई)",
+        "रासायनिक या विद्युत जलन",
+        "संक्रमण के लक्षणों के साथ जलन",
+        "साँस लेने में कठिनाई (यदि जलन चेहरे या गर्दन पर है)"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "cut": {
+    "category": "first_aid",
+    "common_causes": [
+      "sharp objects",
+      "accidental cuts",
+      "paper cuts",
+      "knife or blade injuries"
+    ],
+    "self_care": [
+      "Clean the wound gently with clean water",
+      "Apply gentle pressure with a clean cloth to stop bleeding",
+      "Apply an antibiotic ointment if available",
+      "Cover with a sterile bandage or adhesive strip",
+      "Keep the wound clean and dry",
+      "Change the bandage daily or when it becomes wet or dirty"
+    ],
+    "red_flags": [
+      "deep cuts that won't stop bleeding",
+      "cuts longer than 1 inch",
+      "cuts on face, near eyes, or on joints",
+      "signs of infection (redness, swelling, pus, warmth)",
+      "object embedded in the wound",
+      "cuts from animal bites",
+      "cuts from rusty objects"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "साफ पानी से धीरे से घाव साफ करें",
+        "रक्तस्राव रोकने के लिए साफ कपड़े से धीरे से दबाव डालें",
+        "यदि उपलब्ध हो तो एंटीबायोटिक मरहम लगाएँ",
+        "बाँझ पट्टी या चिपकने वाली पट्टी से ढकें",
+        "घाव को साफ और सूखा रखें",
+        "पट्टी को दैनिक या जब यह गीली या गंदी हो जाए तो बदलें"
+      ],
+      "red_flags": [
+        "गहरे कट जो रक्तस्राव बंद नहीं करेंगे",
+        "1 इंच से अधिक लंबे कट",
+        "चेहरे, आँखों के पास, या जोड़ों पर कट",
+        "संक्रमण के लक्षण (लालिमा, सूजन, मवाद, गर्मी)",
+        "घाव में अंतर्निहित वस्तु",
+        "जानवरों के काटने से कट",
+        "जंग लगी वस्तुओं से कट"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  },
+  "muscle_pain": {
+    "category": "symptom",
+    "common_causes": [
+      "delayed onset muscle soreness (DOMS) from exercise",
+      "overexertion",
+      "muscle strain",
+      "poor posture",
+      "lack of warm-up before exercise"
+    ],
+    "self_care": [
+      "Rest the affected muscles",
+      "Apply ice for the first 24-48 hours to reduce inflammation",
+      "Switch to heat therapy after 48 hours to relax muscles",
+      "Gently stretch the muscles (avoid overstretching)",
+      "Stay hydrated and eat protein-rich foods to aid recovery",
+      "Consider light movement or walking to promote blood flow",
+      "Get adequate sleep for recovery"
+    ],
+    "red_flags": [
+      "severe pain that doesn't improve with rest",
+      "inability to move the affected area",
+      "signs of injury (swelling, bruising, deformity)",
+      "muscle pain after a fall or injury",
+      "pain accompanied by fever",
+      "numbness or tingling in the affected area"
+    ],
+    "disclaimer": "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious.",
+    "hi": {
+      "self_care": [
+        "प्रभावित मांसपेशियों को आराम दें",
+        "सूजन कम करने के लिए पहले 24-48 घंटों के लिए बर्फ लगाएँ",
+        "48 घंटों के बाद मांसपेशियों को आराम देने के लिए हीट थेरेपी पर स्विच करें",
+        "धीरे से मांसपेशियों को स्ट्रेच करें (अधिक स्ट्रेचिंग से बचें)",
+        "रिकवरी में मदद के लिए हाइड्रेटेड रहें और प्रोटीन युक्त भोजन खाएँ",
+        "रक्त प्रवाह को बढ़ावा देने के लिए हल्की गतिविधि या चलना पर विचार करें",
+        "रिकवरी के लिए पर्याप्त नींद लें"
+      ],
+      "red_flags": [
+        "गंभीर दर्द जो आराम से सुधरता नहीं है",
+        "प्रभावित क्षेत्र को हिलाने में असमर्थता",
+        "चोट के लक्षण (सूजन, खरोंच, विकृति)",
+        "गिरने या चोट के बाद मांसपेशी दर्द",
+        "बुखार के साथ दर्द",
+        "प्रभावित क्षेत्र में सुन्नता या झुनझुनी"
+      ],
+      "disclaimer": "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+version: "3.1"
+
+stories:
+- story: happy path greet
+  steps:
+    - intent: greet
+    - action: action_set_language
+    - action: utter_greet
+
+- story: happy path goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: symptom query - headache with all details
+  steps:
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "headache"
+      - severity: "mild"
+      - duration: "2 days"
+    - action: action_provide_symptom_advice
+
+- story: symptom query - fever with details
+  steps:
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "fever"
+      - severity: "moderate"
+      - duration: "1 day"
+    - action: action_provide_symptom_advice
+
+- story: symptom query - cold
+  steps:
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "cold"
+    - action: action_provide_symptom_advice
+
+- story: symptom query - muscle pain with details
+  steps:
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "muscle pain"
+      - body_part: "arms"
+      - severity: "mild"
+      - duration: "2 days"
+    - action: action_provide_symptom_advice
+
+- story: symptom query with form - missing severity
+  steps:
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "headache"
+      - duration: "2 days"
+    - action: action_provide_symptom_advice
+
+- story: symptom query with form - missing duration
+  steps:
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "fever"
+      - severity: "mild"
+    - action: action_provide_symptom_advice
+
+- story: symptom query with form - only symptom
+  steps:
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "headache"
+    - action: action_provide_symptom_advice
+
+- story: greet and symptom query
+  steps:
+    - intent: greet
+    - action: action_set_language
+    - action: utter_greet
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "headache"
+    - action: action_provide_symptom_advice
+
+- story: greet and cold query
+  steps:
+    - intent: greet
+    - action: action_set_language
+    - action: utter_greet
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "cold"
+    - action: action_provide_symptom_advice
+
+- story: greet and muscle pain query
+  steps:
+    - intent: greet
+    - action: action_set_language
+    - action: utter_greet
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "muscle pain"
+    - action: action_provide_symptom_advice
+
+- story: symptom query then thank
+  steps:
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "headache"
+    - action: action_provide_symptom_advice
+    - intent: thank
+    - action: utter_disclaimer
+
+- story: first aid query - burn
+  steps:
+    - intent: query_first_aid
+      entities:
+      - ailment: "burn"
+    - action: action_provide_symptom_advice
+
+- story: first aid query - cut
+  steps:
+    - intent: query_first_aid
+      entities:
+      - ailment: "cut"
+    - action: action_provide_symptom_advice
+
+- story: first aid query - generic (no specific ailment)
+  steps:
+    - intent: query_first_aid
+    - action: utter_first_aid_generic
+    - action: utter_disclaimer
+
+- story: wellness tip query
+  steps:
+    - intent: ask_about_wellness_tip
+    - action: utter_wellness_tip_generic
+    - action: utter_disclaimer
+
+- story: user thanks bot
+  steps:
+    - intent: thank
+    - action: utter_disclaimer
+
+- story: fallback intent
+  steps:
+    - intent: fallback
+    - action: utter_default
+
+- story: mixed conversation
+  steps:
+    - intent: greet
+    - action: action_set_language
+    - action: utter_greet
+    - intent: ask_about_symptom
+      entities:
+      - symptom: "fever"
+    - action: action_provide_symptom_advice
+    - intent: thank
+    - action: utter_disclaimer
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: symptom query without greeting
+  steps:
+    - intent: ask_about_symptom
+    - action: action_provide_symptom_advice

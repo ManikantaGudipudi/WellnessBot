@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Global Wellness Assistant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">My Profile</h3>
+            </div>
+            <div class="card-body">
+                <div id="loading" class="text-center">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+
+                <div id="profile-form" style="display: none;">
+                    <form id="update-profile-form">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" readonly>
+                            <small class="form-text text-muted">Email cannot be changed</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" name="name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="age_group" class="form-label">Age Group</label>
+                            <select class="form-select" id="age_group" name="age_group">
+                                <option value="">Select age group</option>
+                                <option value="18-25">18-25</option>
+                                <option value="26-35">26-35</option>
+                                <option value="36-50">36-50</option>
+                                <option value="50+">50+</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="preferred_language" class="form-label">Preferred Language</label>
+                            <select class="form-select" id="preferred_language" name="preferred_language" required>
+                                <option value="en">English</option>
+                                <option value="hi">Hindi (हिंदी)</option>
+                            </select>
+                        </div>
+
+                        <div id="alert-container"></div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="error-message" style="display: none;">
+                    <div class="alert alert-danger">
+                        <strong>Error:</strong> <span id="error-text"></span>
+                    </div>
+                    <p><a href="{{ url_for('auth.login_page') }}">Please log in</a> to view your profile.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Get token from cookie or localStorage
+    function getToken() {
+        // Try cookie first
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            const [name, value] = cookie.trim().split('=');
+            if (name === 'access_token') {
+                return value;
+            }
+        }
+        // Fallback to localStorage
+        return localStorage.getItem('access_token');
+    }
+
+    // Load profile on page load
+    async function loadProfile() {
+        const token = getToken();
+        
+        if (!token) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error-message').style.display = 'block';
+            document.getElementById('error-text').textContent = 'No authentication token found';
+            return;
+        }
+
+        try {
+            const response = await fetch('/profile/api/me', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.status === 401 || response.status === 422) {
+                // Token expired, invalid, or missing
+                let errorMessage = 'Session expired. Please log in again.';
+                try {
+                    const errorData = await response.json();
+                    errorMessage = errorData.msg || errorData.error || errorMessage;
+                } catch (e) {
+                    // If response is not JSON, use default message
+                }
+                localStorage.removeItem('access_token');
+                document.cookie = 'access_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('error-text').textContent = errorMessage;
+                return;
+            }
+
+            if (!response.ok) {
+                let errorMessage = 'Failed to load profile';
+                try {
+                    const errorData = await response.json();
+                    errorMessage = errorData.msg || errorData.error || errorMessage;
+                } catch (e) {
+                    // If response is not JSON, use default message
+                }
+                throw new Error(errorMessage);
+            }
+
+            const user = await response.json();
+            
+            // Populate form
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('name').value = user.name || '';
+            document.getElementById('age_group').value = user.age_group || '';
+            document.getElementById('preferred_language').value = user.preferred_language || 'en';
+            
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('profile-form').style.display = 'block';
+            
+            // Update navbar if function exists
+            if (typeof updateNavbar === 'function') {
+                updateNavbar();
+            }
+        } catch (error) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error-message').style.display = 'block';
+            document.getElementById('error-text').textContent = error.message;
+        }
+    }
+
+    // Handle form submission
+    document.getElementById('update-profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const token = getToken();
+        if (!token) {
+            showAlert('No authentication token found', 'danger');
+            return;
+        }
+
+        const formData = {
+            name: document.getElementById('name').value.trim() || null,
+            age_group: document.getElementById('age_group').value || null,
+            preferred_language: document.getElementById('preferred_language').value
+        };
+
+        try {
+            const response = await fetch('/profile/api/me', {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                showAlert('Profile updated successfully!', 'success');
+            } else {
+                showAlert(data.error || 'Failed to update profile', 'danger');
+            }
+        } catch (error) {
+            showAlert('Error updating profile: ' + error.message, 'danger');
+        }
+    });
+
+    function showAlert(message, type) {
+        const alertContainer = document.getElementById('alert-container');
+        alertContainer.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>`;
+        
+        // Scroll to alert
+        alertContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Load profile when page loads
+    loadProfile();
+</script>
+{% endblock %}
+

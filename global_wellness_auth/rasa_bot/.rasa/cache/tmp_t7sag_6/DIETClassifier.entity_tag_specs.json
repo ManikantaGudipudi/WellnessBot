@@ -1,0 +1,52 @@
+[
+  {
+    "tag_name": "entity",
+    "ids_to_tags": {
+      "1": "B-ailment",
+      "2": "I-ailment",
+      "3": "L-ailment",
+      "4": "U-ailment",
+      "5": "B-body_part",
+      "6": "I-body_part",
+      "7": "L-body_part",
+      "8": "U-body_part",
+      "9": "B-duration",
+      "10": "I-duration",
+      "11": "L-duration",
+      "12": "U-duration",
+      "13": "B-severity",
+      "14": "I-severity",
+      "15": "L-severity",
+      "16": "U-severity",
+      "17": "B-symptom",
+      "18": "I-symptom",
+      "19": "L-symptom",
+      "20": "U-symptom",
+      "0": "O"
+    },
+    "tags_to_ids": {
+      "B-ailment": 1,
+      "I-ailment": 2,
+      "L-ailment": 3,
+      "U-ailment": 4,
+      "B-body_part": 5,
+      "I-body_part": 6,
+      "L-body_part": 7,
+      "U-body_part": 8,
+      "B-duration": 9,
+      "I-duration": 10,
+      "L-duration": 11,
+      "U-duration": 12,
+      "B-severity": 13,
+      "I-severity": 14,
+      "L-severity": 15,
+      "U-severity": 16,
+      "B-symptom": 17,
+      "I-symptom": 18,
+      "L-symptom": 19,
+      "U-symptom": 20,
+      "O": 0
+    },
+    "num_tags": 21
+  }
+]

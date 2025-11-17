@@ -1,0 +1,164 @@
+/* Global Wellness Assistant - Custom Styles */
+
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: none;
+    margin-bottom: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background-color: #0d6efd;
+    color: white;
+    font-weight: 500;
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+.alert {
+    margin-top: 1rem;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+#loading {
+    padding: 2rem;
+}
+
+#profile-form {
+    animation: fadeIn 0.3s;
+}
+
+.hero-section {
+    padding: 3rem 0;
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+}
+
+.features-section {
+    padding: 2rem 0;
+}
+
+/* Bootstrap Icons fallback - using Unicode symbols */
+.bi::before {
+    display: inline-block;
+    font-family: "Bootstrap Icons" !important;
+}
+
+/* Fallback icons using Unicode/emoji if Bootstrap Icons not loaded */
+.bi-person-plus::before { content: "👤"; }
+.bi-box-arrow-in-right::before { content: "🔐"; }
+.bi-heart-pulse::before { content: "❤️"; }
+.bi-shield-check::before { content: "🛡️"; }
+.bi-translate::before { content: "🌐"; }
+.bi-person-badge::before { content: "👤"; }
+.bi-phone::before { content: "📱"; }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Chat Interface Styles */
+.chat-messages {
+    height: 500px;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.message-bubble {
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 75%;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s;
+}
+
+.user-bubble {
+    background-color: #0d6efd;
+    color: white;
+    margin-left: auto;
+    text-align: right;
+}
+
+.bot-bubble {
+    background-color: #e9ecef;
+    color: #212529;
+    margin-right: auto;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-message {
+    align-items: flex-end;
+}
+
+.bot-message {
+    align-items: flex-start;
+}
+
+/* Scrollbar styling for chat */
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+

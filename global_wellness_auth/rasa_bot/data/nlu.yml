@@ -1,0 +1,289 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hello
+    - hi
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - good night
+    - greetings
+    - hi there
+    - hello there
+    - hey there
+    - howdy
+    - what's up
+    - namaste
+    - hola
+    - hello, how are you
+    - hi, how can you help
+    - good morning, how are you
+    - नमस्ते
+    - नमस्कार
+    - कैसे हो
+    - आप कैसे हैं
+    - सुप्रभात
+    - शुभ संध्या
+
+- intent: goodbye
+  examples: |
+    - goodbye
+    - bye
+    - see you
+    - see you later
+    - see you soon
+    - farewell
+    - take care
+    - bye bye
+    - catch you later
+    - talk to you later
+    - I'm leaving
+    - have a good day
+    - thanks, bye
+    - goodbye for now
+    - अलविदा
+    - फिर मिलेंगे
+    - जल्दी मिलेंगे
+    - धन्यवाद, अलविदा
+    - शुभ रात्रि
+
+- intent: thank
+  examples: |
+    - thank you
+    - thanks
+    - thanks a lot
+    - thank you very much
+    - much appreciated
+    - thank you so much
+    - I appreciate it
+    - thanks for your help
+    - thank you for the information
+    - you're a lifesaver
+    - that helps a lot
+    - धन्यवाद
+    - शुक्रिया
+    - बहुत धन्यवाद
+    - आपका धन्यवाद
+    - शुक्रिया आपका
+    - आभार
+    - मदद के लिए धन्यवाद
+
+- intent: ask_about_symptom
+  examples: |
+    - I have a [headache](symptom)
+    - I don't feel well, my [head](body_part) hurts
+    - my [head](body_part) hurts
+    - my [head](body_part) is hurting
+    - there is pain in my [head](body_part)
+    - my [head](body_part) is throbbing
+    - I feel a [headache](symptom) coming on
+    - I have pain in my [head](body_part)
+    - my [head](body_part) has been throbbing since [yesterday](duration)
+    - I don't feel well, my [head](body_part) hurts and I'm tired
+    - my [head](body_part) hurts so much
+    - there's a throbbing pain in my [head](body_part)
+    - I've had a [headache](symptom) for [2 hours](duration)
+    - I have a [mild](severity) [headache](symptom)
+    - I have a [severe](severity) [headache](symptom)
+    - My [headache](symptom) has been going on for [2 hours](duration)
+    - I'm experiencing [moderate](severity) pain in my [head](body_part)
+    - I'm experiencing [fever](symptom)
+    - I think I have a [fever](symptom)
+    - my body feels hot, maybe [fever](symptom)
+    - I've had [fever](symptom) for [3 days](duration)
+    - I'm running a [fever](symptom)
+    - my temperature is high, I think I have [fever](symptom)
+    - I feel feverish, maybe [fever](symptom)
+    - my body feels really hot, could be [fever](symptom)
+    - I have a [sore throat](symptom)
+    - my [throat](body_part) hurts, maybe [sore_throat](symptom)
+    - pain in my [throat](body_part) [sore_throat](symptom)
+    - my [throat](body_part) is [sore](symptom)
+    - my [throat](body_part) feels scratchy, probably [sore_throat](symptom)
+    - I have a scratchy [throat](body_part) [sore_throat](symptom)
+    - my [throat](body_part) is really hurting [sore_throat](symptom)
+    - I have [stomach pain](symptom)
+    - my [stomach](body_part) is hurting
+    - my [stomach](body_part) hurts [stomach_pain](symptom)
+    - I have [abdominal pain](symptom)
+    - pain in my [stomach](body_part) [stomach_pain](symptom)
+    - my tummy hurts [stomach_pain](symptom)
+    - I have a tummy ache [stomach_pain](symptom)
+    - my belly hurts [stomach_pain](symptom)
+    - I have belly pain [stomach_pain](symptom)
+    - I have a [cough](symptom) that won't go away
+    - I can't stop [cough](symptom)
+    - I have a bad [cough](symptom)
+    - I'm [cough](symptom) a lot
+    - continuous [cough](symptom)
+    - I've been [cough](symptom) for [2 days](duration)
+    - I have [nausea](symptom)
+    - I feel [nausea](symptom)
+    - I feel like vomiting, some [nausea](symptom)
+    - I'm experiencing [nausea](symptom) and [vomiting](symptom)
+    - I feel sick to my stomach [nausea](symptom)
+    - I want to throw up [nausea](symptom)
+    - I feel like I might vomit [nausea](symptom)
+    - I have [muscle pain](symptom)
+    - I'm having [muscle soreness](symptom)
+    - My [muscles](body_part) are sore
+    - I have [muscle aches](symptom)
+    - My [arms](body_part) are sore from workout
+    - I have [muscle pain](symptom) from [workout](duration)
+    - My [legs](body_part) hurt after exercise
+    - I'm experiencing [muscle stiffness](symptom)
+    - I have [sore muscles](symptom) from [yesterday](duration)
+    - My [muscles](body_part) are stiff and painful
+    - I have [muscle pain](symptom) in my [arms](body_part)
+    - [muscle pain](symptom) from [workout](duration) [yesterday](duration)
+    - how to ease [muscle pain](symptom)
+    - how to relieve [muscle soreness](symptom)
+    - I have [muscle pain](symptom) for [2 days](duration)
+    - [muscle pain](symptom) is [not too severe](severity) but [stiff](severity)
+    - my [muscles](body_part) hurt, maybe [muscle_pain](symptom)
+    - I have muscle soreness [muscle_pain](symptom)
+    - I have a muscle ache [muscle_pain](symptom)
+    - I have [cold](symptom) symptoms
+    - I think I'm getting a [cold](symptom)
+    - I have a runny nose [cold](symptom)
+    - my nose is stuffy [cold](symptom)
+    - I have a blocked nose [cold](symptom)
+    - I'm feeling [dizzy](symptom)
+    - I'm having [chest pain](symptom)
+    - I have [back pain](symptom)
+    - I'm experiencing [fatigue](symptom)
+    - I'm feeling [tired](symptom) all the time
+    - I have [body pain](symptom)
+    - My [shoulders](body_part) are [sore](symptom)
+    - I have [pain](symptom) in my [knees](body_part)
+    - I'm experiencing [moderate](severity) [pain](symptom) in my [chest](body_part)
+    - मुझे [सिरदर्द](symptom) है
+    - मुझे [बुखार](symptom) है
+    - मेरे [पेट](body_part) में दर्द है
+    - मुझे [मतली](symptom) आ रही है
+    - मेरा [गला](body_part) खराब है
+    - मुझे [खांसी](symptom) है
+    - मुझे [सर्दी](symptom) हो गई है
+    - मुझे [ठंडा](symptom) लग रहा है
+    - मुझे [जुकाम](symptom) है
+    - मेरे [मांसपेशियों](body_part) में दर्द है
+    - मुझे [हल्का](severity) [बुखार](symptom) है
+    - मुझे [दो दिनों](duration) से [सिरदर्द](symptom) है
+    - मेरा सर दर्द कर रहा है [headache](symptom)
+    - मुझे [सरदर्द](symptom) है
+    - मेरा सिर बहुत दर्द कर रहा है [headache](symptom)
+    - मेरे सिर में दर्द है [headache](symptom)
+    - मेरा शरीर गरम लग रहा है, शायद [बुखार](symptom) है
+    - दो दिनों से [बुखार](symptom) है
+    - नाक बह रही है, शायद [जुकाम](symptom) है
+    - नाक बंद है, [जुकाम](symptom) जैसा लग रहा है
+    - मेरे गले में दर्द है [sore_throat](symptom)
+    - गला खराब है, [sore_throat](symptom) जैसा लग रहा है
+    - मुझे [खांसी](symptom) हो रही है
+    - लगातार [खांसी](symptom) हो रही है
+    - मेरे पेट में दर्द हो रहा है [stomach_pain](symptom)
+    - पेट दर्द [stomach_pain](symptom) है
+    - मुझे [उल्टी](symptom) जैसा लग रहा है
+    - [मतली](symptom) आ रही है
+    - मेरे [मांसपेशियों](body_part) में दर्द है [muscle_pain](symptom)
+    - [मांसपेशी](symptom) में दर्द है
+
+- intent: query_first_aid
+  examples: |
+    - what should I do for a [burn](ailment)
+    - how to treat a [cut](ailment)
+    - first aid for [headache](ailment)
+    - what to do for [fever](ailment)
+    - help with [sprain](ailment)
+    - first aid for [nosebleed](ailment)
+    - how to handle [choking](ailment)
+    - what should I do if I have a [mild burn](ailment)
+    - first aid for [heat stroke](ailment)
+    - how to ease [muscle pain](ailment)
+    - how to relieve [muscle soreness](ailment)
+    - what to do for [muscle pain](ailment)
+    - how to treat [sore muscles](ailment)
+    - help with [muscle aches](ailment)
+    - what's the first aid for [headache](ailment)
+    - how do I treat a [minor cut](ailment)
+    - first aid steps for [fever](ailment)
+    - how to help someone with [choking](ailment)
+    - what to do if someone is [bleeding](ailment)
+    - first aid for [broken bone](ailment)
+    - how to treat [minor burn](ailment)
+    - what should I do for a [cut](ailment) on my [hand](body_part)
+    - first aid for [stomach pain](ailment)
+    - how to handle [nausea](ailment)
+    - what to do for [cough](ailment)
+    - [जलने](ailment) पर क्या करें
+    - [सिरदर्द](ailment) के लिए प्राथमिक चिकित्सा
+    - [बुखार](ailment) के लिए क्या करना चाहिए
+    - [चोट](ailment) लगने पर क्या करें
+    - [कट](ailment) के लिए प्राथमिक उपचार
+    - [मांसपेशियों में दर्द](ailment) के लिए क्या करें
+    - [पेट दर्द](ailment) के लिए प्राथमिक चिकित्सा
+
+- intent: ask_about_wellness_tip
+  examples: |
+    - how can I sleep better
+    - wellness tips
+    - how to stay healthy
+    - tips for better health
+    - how to improve my health
+    - wellness advice
+    - healthy living tips
+    - how to prevent [flu](ailment)
+    - how to boost immunity
+    - ways to stay fit
+    - how can I prevent getting sick
+    - what are some wellness tips
+    - how to maintain good health
+    - tips for healthy lifestyle
+    - how to improve my diet
+    - what should I eat to stay healthy
+    - how to manage stress
+    - tips for better sleep
+    - how to stay hydrated
+    - exercise tips
+    - how to maintain a healthy weight
+    - स्वास्थ्य के लिए सुझाव
+    - कैसे स्वस्थ रहें
+    - बेहतर नींद कैसे लें
+    - स्वस्थ जीवनशैली के लिए टिप्स
+    - प्रतिरक्षा कैसे बढ़ाएं
+    - तनाव कैसे कम करें
+    - स्वस्थ आहार के लिए सुझाव
+    - व्यायाम के लिए सुझाव
+
+- intent: fallback
+  examples: |
+    - asdfghjkl
+    - qwerty
+    - 123456
+    - random text
+    - what is the weather
+    - tell me a joke
+    - what time is it
+    - how old are you
+    - what's your name
+    - who made you
+    - where are you from
+    - what can you do
+    - I don't understand
+    - what does that mean
+    - can you explain
+    - help me with something else
+    - I want to talk about something different
+    - that's not what I asked
+    - you're not helping
+    - I'm confused
+    - can you repeat that
+    - I didn't get that
+    - क्या है यह
+    - समझ नहीं आया
+    - कुछ और पूछना है
+    - यह क्या है
+    - मुझे समझ नहीं आया

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback List - Admin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>User Feedback</h1>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                {% if feedback_entries %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Rating</th>
+                                <th>Comment</th>
+                                <th>User</th>
+                                <th>Session ID</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in feedback_entries %}
+                            <tr>
+                                <td>
+                                    {% for i in range(1, 6) %}
+                                        {% if i <= entry.rating %}
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                        {% else %}
+                                            <i class="bi bi-star text-muted"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                    <span class="ms-2">({{ entry.rating }}/5)</span>
+                                </td>
+                                <td>
+                                    {% if entry.comment and entry.comment != 'None' %}
+                                        {{ entry.comment[:100] }}{% if entry.comment|length > 100 %}...{% endif %}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if entry.user_name %}
+                                        <strong>{{ entry.user_name }}</strong>
+                                        {% if entry.user_email and entry.user_email != entry.user_name %}
+                                            <br><small class="text-muted">{{ entry.user_email }}</small>
+                                        {% endif %}
+                                    {% elif entry.user_email %}
+                                        {{ entry.user_email }}
+                                    {% else %}
+                                        <span class="text-muted">Anonymous</span>
+                                    {% endif %}
+                                </td>
+                                <td><code class="small">{{ entry.session_id[:8] }}...</code></td>
+                                <td>{{ entry.created_at[:10] if entry.created_at else 'N/A' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No feedback entries found.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

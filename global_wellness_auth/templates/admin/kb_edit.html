@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Edit KB Entry: {{ key }} - Admin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Edit Knowledge Base Entry: <code>{{ key }}</code></h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <input type="text" class="form-control" id="category" name="category" value="{{ entry.category }}" required>
+                        <small class="form-text text-muted">e.g., "symptom", "first_aid"</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="common_causes" class="form-label">Common Causes (one per line)</label>
+                        <textarea class="form-control" id="common_causes" name="common_causes" rows="4">{{ entry.common_causes }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="self_care" class="form-label">Self-Care Tips (one per line)</label>
+                        <textarea class="form-control" id="self_care" name="self_care" rows="6" required>{{ entry.self_care }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="red_flags" class="form-label">Red Flags (one per line)</label>
+                        <textarea class="form-control" id="red_flags" name="red_flags" rows="4" required>{{ entry.red_flags }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="disclaimer" class="form-label">Disclaimer</label>
+                        <textarea class="form-control" id="disclaimer" name="disclaimer" rows="2" required>{{ entry.disclaimer }}</textarea>
+                    </div>
+
+                    <hr class="my-4">
+                    <h5>Hindi Translation (Optional)</h5>
+
+                    <div class="mb-3">
+                        <label for="hi_self_care" class="form-label">Self-Care Tips (Hindi) - one per line</label>
+                        <textarea class="form-control" id="hi_self_care" name="hi_self_care" rows="6">{{ entry.hi_self_care }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hi_red_flags" class="form-label">Red Flags (Hindi) - one per line</label>
+                        <textarea class="form-control" id="hi_red_flags" name="hi_red_flags" rows="4">{{ entry.hi_red_flags }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hi_disclaimer" class="form-label">Disclaimer (Hindi)</label>
+                        <textarea class="form-control" id="hi_disclaimer" name="hi_disclaimer" rows="2">{{ entry.hi_disclaimer }}</textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            Save Changes
+                        </button>
+                        <a href="{{ url_for('admin.kb_list') }}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

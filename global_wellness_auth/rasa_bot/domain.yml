@@ -1,0 +1,260 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - ask_about_symptom
+  - query_first_aid
+  - ask_about_wellness_tip
+  - thank
+  - fallback
+
+entities:
+  - symptom
+  - body_part
+  - ailment
+  - severity
+  - duration
+  - language
+
+synonyms:
+  headache:
+    - head hurts
+    - my head hurts
+    - head is hurting
+    - pain in my head
+    - throbbing head
+    - my head is throbbing
+    - head ache
+    - head pain
+    - सिरदर्द
+    - सरदर्द
+    - सर दर्द
+    - सिर में दर्द
+    - माथे में दर्द
+  
+  fever:
+    - high temperature
+    - running a temperature
+    - body feels hot
+    - feeling feverish
+    - running a fever
+    - elevated temperature
+    - बुखार
+    - तापमान
+    - ज्वर
+  
+  sore_throat:
+    - throat hurts
+    - my throat hurts
+    - pain in my throat
+    - scratchy throat
+    - throat pain
+    - sore throat
+    - गले में दर्द
+    - गला खराब
+    - गले में खराश
+  
+  stomach_pain:
+    - stomach hurts
+    - pain in my stomach
+    - tummy ache
+    - belly pain
+    - abdominal pain
+    - stomach ache
+    - पेट दर्द
+    - पेट में दर्द
+    - उदर दर्द
+  
+  cough:
+    - bad cough
+    - continuous cough
+    - coughing a lot
+    - persistent cough
+    - खांसी
+    - खाँसी
+  
+  nausea:
+    - feel like vomiting
+    - feel sick to my stomach
+    - want to throw up
+    - feeling nauseous
+    - feeling queasy
+    - मतली
+    - उल्टी जैसा लग रहा है
+    - जी मिचलाना
+  
+  muscle_pain:
+    - sore muscles
+    - muscle soreness
+    - muscle ache
+    - muscle aches
+    - sore muscles
+    - aching muscles
+    - मांसपेशियों में दर्द
+    - मांसपेशी दर्द
+  
+  cold:
+    - runny nose
+    - stuffy nose
+    - blocked nose
+    - nasal congestion
+    - ठंडा
+    - जुकाम
+    - नाक बह रही है
+    - नाक बंद
+  
+  burn:
+    - burned my hand
+    - burned my skin
+    - got burned
+    - burn injury
+    - जल गया
+    - जलन
+    - जला हुआ
+  
+  cut:
+    - small cut
+    - got a cut
+    - paper cut
+    - minor cut
+    - cut wound
+    - कट
+    - घाव
+    - छोटा कट
+    - चोट
+
+slots:
+  symptom:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: symptom
+      - type: from_text
+        intent: ask_about_symptom
+  body_part:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: body_part
+  ailment:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: ailment
+      - type: from_text
+        intent: query_first_aid
+  severity:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: severity
+  duration:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: duration
+  language:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: language
+    initial_value: "en"
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm your Global Wellness Assistant. How can I help you today? I can assist with symptoms, first aid advice, and wellness tips."
+      condition:
+        - type: slot
+          name: language
+          value: "en"
+    - text: "Hi there! I'm here to help with your health and wellness questions. What would you like to know?"
+      condition:
+        - type: slot
+          name: language
+          value: "en"
+    - text: "Welcome! I can help you with symptoms, first aid, and wellness tips. What do you need?"
+      condition:
+        - type: slot
+          name: language
+          value: "en"
+    - text: "नमस्ते! मैं आपका ग्लोबल वेलनेस असिस्टेंट हूँ। मैं आपकी कैसे मदद कर सकता हूँ? मैं लक्षणों, प्राथमिक चिकित्सा सलाह और वेलनेस टिप्स में सहायता कर सकता हूँ।"
+      condition:
+        - type: slot
+          name: language
+          value: "hi"
+    - text: "नमस्ते! मैं आपके स्वास्थ्य और वेलनेस प्रश्नों में मदद करने के लिए यहाँ हूँ। आप क्या जानना चाहेंगे?"
+      condition:
+        - type: slot
+          name: language
+          value: "hi"
+    - text: "स्वागत है! मैं लक्षणों, प्राथमिक चिकित्सा और वेलनेस टिप्स में आपकी मदद कर सकता हूँ। आपको क्या चाहिए?"
+      condition:
+        - type: slot
+          name: language
+          value: "hi"
+  
+  utter_goodbye:
+    - text: "Goodbye! Take care and stay healthy!"
+    - text: "See you later! Remember to prioritize your health."
+    - text: "Farewell! Feel free to come back if you have more questions."
+  
+  utter_ask_symptom:
+    - text: "Please tell me what symptom you're experiencing."
+    - text: "What symptom are you having?"
+    - text: "Can you describe the symptom you're experiencing?"
+  
+  utter_ask_symptom_severity:
+    - text: "How severe is it? Is it mild, moderate, or severe?"
+    - text: "Can you tell me the severity? Is it mild, moderate, or severe?"
+    - text: "How would you rate the severity - mild, moderate, or severe?"
+  
+  utter_ask_symptom_duration:
+    - text: "For how long have you had this symptom?"
+    - text: "How long has this been going on?"
+    - text: "When did this symptom start?"
+  
+  utter_ask_symptom_details:
+    - text: "I'd like to help you better. Can you tell me more about your symptoms? For example, how long have you been experiencing this, and how severe is it?"
+    - text: "To provide better guidance, could you share more details? What's the duration and severity of your symptoms?"
+    - text: "Let me understand your situation better. Can you describe the symptoms in more detail, including how long they've lasted?"
+  
+  utter_ask_more_info:
+    - text: "I need a bit more information to help you. Can you provide more details?"
+    - text: "Could you tell me more about that?"
+    - text: "I'd like to understand better. Can you elaborate?"
+  
+  utter_first_aid_generic:
+    - text: "For immediate first aid, here are some general steps: 1) Stay calm, 2) Assess the situation, 3) Ensure safety, 4) Provide basic care, 5) Seek professional help if needed. Remember, this is general advice and not a substitute for professional medical care."
+    - text: "General first aid advice: Keep the person calm, check for immediate dangers, provide basic care, and contact medical professionals if the situation is serious. Please consult a healthcare provider for proper diagnosis and treatment."
+  
+  utter_wellness_tip_generic:
+    - text: "Here are some general wellness tips: maintain a balanced diet, stay hydrated, get regular exercise, ensure adequate sleep, manage stress, and practice good hygiene. These habits can help support your overall health and well-being."
+    - text: "For better wellness: eat nutritious foods, drink plenty of water, exercise regularly, get 7-9 hours of sleep, practice stress management techniques, and maintain good personal hygiene. Remember, small consistent changes make a big difference!"
+  
+  utter_disclaimer:
+    - text: "This is general wellness information, not medical advice. Please consult a doctor for diagnosis or if symptoms are serious."
+    - text: "⚠️ Important: This information is for general guidance only and not a substitute for professional medical advice. Always consult a healthcare provider for medical concerns."
+  
+  utter_disclaimer_hi:
+    - text: "यह केवल सामान्य जानकारी है, डॉक्टर की सलाह नहीं। किसी भी गंभीर लक्षण पर तुरंत डॉक्टर से संपर्क करें।"
+    - text: "⚠️ महत्वपूर्ण: यह जानकारी केवल सामान्य मार्गदर्शन के लिए है और पेशेवर चिकित्सा सलाह का विकल्प नहीं है। चिकित्सा संबंधी चिंताओं के लिए हमेशा एक स्वास्थ्य सेवा प्रदाता से परामर्श करें।"
+  
+  utter_default:
+    - text: "I'm sorry, I didn't quite understand that. Could you rephrase your question? I can help with symptoms, first aid advice, and wellness tips."
+    - text: "I'm not sure I follow. Can you try asking in a different way? I'm here to help with health and wellness questions."
+    - text: "I didn't catch that. Could you clarify? I can assist with symptoms, first aid, and wellness information."
+
+actions:
+  - action_provide_symptom_advice
+  - action_set_language
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

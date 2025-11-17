@@ -1,0 +1,33 @@
+version: "3.1"
+
+rules:
+
+- rule: Greet user with language awareness
+  steps:
+    - intent: greet
+    - action: action_set_language
+    - action: utter_greet
+
+- rule: Say goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Thank you response
+  steps:
+    - intent: thank
+    - action: utter_disclaimer
+
+- rule: Activate fallback
+  steps:
+    - intent: fallback
+    - action: utter_default
+
+- rule: Wellness tip response
+  steps:
+    - intent: ask_about_wellness_tip
+    - action: utter_wellness_tip_generic
+    - action: utter_disclaimer
+
+# Note: Generic first aid queries without specific ailment are handled in stories
+# Rules are removed to avoid conflicts with stories that use action_provide_symptom_advice

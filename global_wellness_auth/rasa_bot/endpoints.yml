@@ -1,0 +1,7 @@
+action_endpoint:
+  url: "http://localhost:5055/webhook"
+
+# Uncomment if using other endpoints
+# tracker_store:
+# event_broker:
+
